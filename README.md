@@ -31,6 +31,16 @@ Funciona sin conexión. Los datos se guardan en el móvil y se pueden exportar y
 
 <br />
 
+### Mi equipo · Gestión para entrenadores de fútbol
+
+Aplicación web para organizar un equipo de fútbol amateur. Permite gestionar jugadores, registrar asistencias y faltas, preparar convocatorias semanales y colocar alineaciones de fútbol 7 en una pizarra.
+
+Pensada para el móvil y preparada para funcionar sin conexión. Los datos se guardan en el dispositivo y se pueden exportar y restaurar mediante una copia de seguridad. Acceso privado.
+
+**Tecnologías** · HTML, CSS, JavaScript, almacenamiento local y PWA.
+
+<br />
+
 ## Tecnologías
 
 ### Lenguajes y tecnologías web

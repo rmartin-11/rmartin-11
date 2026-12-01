@@ -35,9 +35,11 @@ Funciona sin conexión. Los datos se guardan en el móvil y se pueden exportar y
 
 Aplicación web para organizar un equipo de fútbol amateur. Permite gestionar jugadores, registrar asistencias y faltas, preparar convocatorias semanales y colocar alineaciones de fútbol 7 en una pizarra.
 
-Pensada para el móvil y preparada para funcionar sin conexión. Los datos se guardan en el dispositivo y se pueden exportar y restaurar mediante una copia de seguridad. Acceso privado.
+Pensada para el móvil y preparada para funcionar sin conexión. Los datos se guardan en el dispositivo y se pueden exportar y restaurar mediante una copia de seguridad.
 
 **Tecnologías** · HTML, CSS, JavaScript, almacenamiento local y PWA.
+
+[Abrir Mi equipo](https://rmartin-11.github.io/rmartin-11/) · Añádela a la pantalla de inicio de tu móvil.
 
 <br />
 

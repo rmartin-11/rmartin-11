@@ -1,2 +1,34 @@
-const CACHE='mi-equipo-cache-v3';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./futbol.png']))));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===location.origin)e.respondWith(fetch(e.request).then(r=>{let copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return r}).catch(()=>caches.match(e.request)))});
+const CACHE = 'mi-equipo-cache-v6';
+const FILES = [
+  './', './index.html', './style.css', './team-library.js', './app.js',
+  './manifest.webmanifest', './futbol.png', './escudo-club.png'
+];
+const assets = new Set(FILES.map(path => new URL(path, self.registration.scope).href));
 
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(Promise.all([
+    caches.keys().then(keys => Promise.all(keys
+      .filter(key => key.startsWith('mi-equipo-cache-') && key !== CACHE)
+      .map(key => caches.delete(key)))),
+    self.clients.claim()
+  ]));
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  url.search = '';
+  if (request.method !== 'GET' || !assets.has(url.href)) return;
+  event.respondWith((async () => {
+    try {
+      return await fetch(request);
+    } catch {
+      const cache = await caches.open(CACHE);
+      return await cache.match(url.href) || Response.error();
+    }
+  })());
+});

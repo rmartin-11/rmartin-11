@@ -1,2 +1,48 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d1411"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="futbol.png"><link rel="stylesheet" href="style.css"><title>Mi equipo</title></head><body><header><div><small>CUADERNO DEL MÍSTER</small><h1>Mi equipo </h1></div><button class="icon" onclick="show('ajustes')" aria-label="Ajustes">Ajustes</button></header><main id="app"></main><nav id="nav"><button onclick="show('inicio')"><span>Inicio</span></button><button onclick="show('equipo')"><span>Equipo</span></button><button onclick="show('entrenos')"><span>Entrenos</span></button><button onclick="show('partido')"><span>Partido</span></button><button onclick="show('ejercicios')"><span>Ejercicios</span></button></nav><dialog id="modal"><div id="modalBody"></div></dialog><script src="app.js"></script></body></html>
-
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1c1e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="futbol.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Mi equipo</title>
+</head>
+<body>
+  <header>
+    <button class="club-brand" onclick="show('inicio')">
+      <img src="escudo-club.png" width="46" height="46" alt="Unión Deportiva Santa Rosalía Maqueda">
+      <span>Mi equipo</span>
+    </button>
+    <button class="header-settings" onclick="show('ajustes')">Ajustes</button>
+  </header>
+  <main id="app"></main>
+  <nav id="nav" aria-label="Navegación principal">
+    <button onclick="show('inicio')" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-6.5 8.5 6.5v9a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1zM9 20v-6h6v6"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button onclick="show('equipo')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 5.2a3 3 0 0 1 0 5.6M17 13.1a4 4 0 0 1 4 4v1.9"/></svg>
+      <span>Equipo</span>
+    </button>
+    <button onclick="show('entrenos')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 3.5V8m8-4.5V8M4 10.5h16m-11 5 2 2 4-4"/></svg>
+      <span>Entrenos</span>
+    </button>
+    <button onclick="show('partido')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M12 5v14m-9.5-9.5H6v5H2.5m19-5H18v5h3.5"/><circle cx="12" cy="12" r="2.4"/></svg>
+      <span>Partido</span>
+    </button>
+    <button onclick="show('ejercicios')">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 11h8m-8 4h8"/><rect x="8" y="3" width="8" height="4" rx="1.5"/></svg>
+      <span>Ejercicios</span>
+    </button>
+  </nav>
+  <dialog id="modal" aria-labelledby="modalTitle"><div id="modalBody"></div></dialog>
+  <script src="team-library.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

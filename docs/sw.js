@@ -1,7 +1,8 @@
-const CACHE = 'mi-equipo-cache-v6';
+const CACHE = 'mi-equipo-cache-v9';
 const FILES = [
   './', './index.html', './style.css', './team-library.js', './app.js',
-  './manifest.webmanifest', './futbol.png', './escudo-club.png'
+  './manifest.webmanifest', './futbol.png', './escudo-club.png',
+  './cloud-config.js', './team-cloud.js'
 ];
 const assets = new Set(FILES.map(path => new URL(path, self.registration.scope).href));
 

@@ -1,0 +1,21 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "workspace": {
+      ".read": "auth != null && root.child('coaches').child(auth.uid).val() === true",
+      ".write": "auth != null && newData.exists() && root.child('coaches').child(auth.uid).val() === true",
+      ".validate": "newData.hasChildren(['version', 'snapshot'])",
+      "version": { ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f-]{36}$/)" },
+      "snapshot": { ".validate": "newData.isString() && newData.val().length <= 2000000" },
+      "$other": { ".validate": false }
+    },
+    "photos": {
+      "$photo": {
+        ".read": "auth != null && root.child('coaches').child(auth.uid).val() === true",
+        ".write": "auth != null && root.child('coaches').child(auth.uid).val() === true && newData.exists() && (!data.exists() || newData.val() === data.val())",
+        ".validate": "$photo.matches(/^[0-9a-f]{64}$/) && newData.isString() && newData.val().length <= 1000000 && newData.val().matches(/^data:image\\/(jpeg|png|webp);base64,[A-Za-z0-9+\\/=]+$/)"
+      }
+    }
+  }
+}

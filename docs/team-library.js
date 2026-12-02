@@ -127,6 +127,7 @@ function playerRows() {
 function playerDetail(pid) {
   const player = db.players.find(item => item.id === pid);
   const positions = positionList(player.positions);
+  const history = readPlayerHistory(pid);
   modal(`<div class="player-profile">${playerAvatar(player, 'profile-avatar')}<h2>${esc(player.name)}</h2></div>
     <dl class="player-details">
       <div><dt>Dorsal</dt><dd>${esc(player.number === '' || player.number == null ? 'Sin dorsal' : player.number)}</dd></div>
@@ -137,7 +138,92 @@ function playerDetail(pid) {
     <div class="actions">
       <button data-id="${esc(pid)}" onclick="playerForm(this.dataset.id)">Editar ficha</button>
       <button class="secondary" onclick="closeModal()">Cerrar</button>
-    </div>`);
+    </div>
+    ${playerHistory(history)}`);
+  bindHistoryPagination(history.entries);
+}
+
+const HISTORY_LABELS = {
+  present: 'Presente',
+  late: 'Retraso',
+  justified: 'Justificada',
+  absent: 'Sin justificar'
+};
+const HISTORY_DATE = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+const HISTORY_PAGE_SIZE = 10;
+
+function readPlayerHistory(pid) {
+  const entries = [];
+  const totals = { present: 0, late: 0, justified: 0, absent: 0 };
+  for (const [date, session] of Object.entries(db.sessions)) {
+    const recorded = session?.attendance?.[pid];
+    const status = Object.hasOwn(HISTORY_LABELS, recorded) ? recorded : '';
+    const note = session?.notes?.[pid];
+    if ((!status && !note) || Number.isNaN(dateObj(date).getTime())) continue;
+
+    if (status) totals[status]++;
+    entries.push({ date, status, note, delay: Number(session?.delays?.[pid]) });
+  }
+  entries.sort((a, b) => b.date.localeCompare(a.date));
+  return { entries, totals };
+}
+
+function playerHistory({ entries, totals }) {
+  const pageCount = Math.ceil(entries.length / HISTORY_PAGE_SIZE);
+  return `<section class="player-history" aria-labelledby="player-history-title">
+    <h3 id="player-history-title">Historial de entrenos</h3>
+    ${entries.length ? `
+      <dl class="history-totals" aria-label="Totales de asistencia">
+        <div><dt>Asistencias</dt><dd>${totals.present + totals.late}</dd></div>
+        <div><dt>Retrasos</dt><dd>${totals.late}</dd></div>
+        <div><dt>Faltas</dt><dd>${totals.justified + totals.absent}</dd></div>
+      </dl>
+      ${pageCount > 1 ? `<div class="history-pagination" role="group" aria-label="Páginas del historial">
+        <button type="button" class="secondary small" data-history-step="-1" aria-controls="history-records" aria-disabled="true">Anterior</button>
+        <span class="muted" role="status">Página 1 de ${pageCount}</span>
+        <button type="button" class="secondary small" data-history-step="1" aria-controls="history-records" aria-disabled="false">Siguiente</button>
+      </div>` : ''}
+      <ul id="history-records" class="history-list" aria-label="Entrenos registrados">${historyPageRows(entries, 0)}</ul>
+    ` : '<p class="history-empty">Todavía no hay registros de entreno para este jugador.</p>'}
+  </section>`;
+}
+
+function historyPageRows(entries, page) {
+  const first = page * HISTORY_PAGE_SIZE;
+  return entries.slice(first, first + HISTORY_PAGE_SIZE).map(playerHistoryRow).join('');
+}
+
+function bindHistoryPagination(entries) {
+  const controls = $('.history-pagination');
+  if (!controls) return;
+
+  const records = $('#history-records');
+  const previous = controls.querySelector('[data-history-step="-1"]');
+  const next = controls.querySelector('[data-history-step="1"]');
+  const status = controls.querySelector('[role="status"]');
+  const pageCount = Math.ceil(entries.length / HISTORY_PAGE_SIZE);
+  let page = 0;
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('button[data-history-step]');
+    if (!button || button.getAttribute('aria-disabled') === 'true') return;
+
+    page += Number(button.dataset.historyStep);
+    records.innerHTML = historyPageRows(entries, page);
+    previous.setAttribute('aria-disabled', page === 0);
+    next.setAttribute('aria-disabled', page === pageCount - 1);
+    status.textContent = `Página ${page + 1} de ${pageCount}`;
+  });
+}
+
+function playerHistoryRow({ date, status, note, delay }) {
+  const minutes = status === 'late' && Number.isFinite(delay) && delay > 0 ? ` · ${delay} min` : '';
+  return `<li>
+    <div class="history-entry">
+      <time datetime="${esc(date)}">${HISTORY_DATE.format(dateObj(date))}</time>
+      <span class="history-status" data-status="${status}">${HISTORY_LABELS[status] || 'Sin registrar'}${minutes}</span>
+    </div>
+    ${note ? `<p class="history-note">${esc(note)}</p>` : ''}
+  </li>`;
 }
 
 function playerForm(pid) {
